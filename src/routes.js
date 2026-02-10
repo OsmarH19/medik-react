@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 
 import SectionPlaceholder from "views/admin/SectionPlaceholder";
+import Users from "views/admin/users";
 import SignInCentered from "views/auth/signIn";
 
 const adminRoutes = [
@@ -72,7 +73,8 @@ const adminRoutes = [
     layout: "/admin",
     path: "/configuracion",
     icon: <Icon as={MdSettings} width="20px" height="20px" color="inherit" />,
-    component: <SectionPlaceholder title="CONFIGURACION" />,
+    title: "USUARIOS",
+    component: <Users />,
   },
   {
     name: "REPORTES",
