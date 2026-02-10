@@ -6,7 +6,7 @@ import Navbar from 'components/navbar/NavbarAdmin.js';
 import Sidebar from 'components/sidebar/Sidebar.js';
 import { SidebarContext } from 'contexts/SidebarContext';
 import React, { useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import routes from 'routes.js';
 
 // Custom Chakra theme
@@ -15,9 +15,11 @@ export default function Dashboard(props) {
   // states and functions
   const [fixed] = useState(false);
   const [toggleSidebar, setToggleSidebar] = useState(false);
+  const location = useLocation();
+  const pathname = location.pathname;
   // functions for changing the states from components
   const getRoute = () => {
-    return window.location.pathname !== '/admin/full-screen-maps';
+    return pathname !== '/admin/full-screen-maps';
   };
   const formatRouteName = (pathname) => {
     const segments = pathname.split('/').filter(Boolean);
@@ -29,7 +31,6 @@ export default function Dashboard(props) {
   };
 
   const getActiveRoute = (routes) => {
-    const pathname = window.location.pathname;
     let activeRoute = '';
     for (let i = 0; i < routes.length; i++) {
       if (routes[i].collapse) {
@@ -64,9 +65,7 @@ export default function Dashboard(props) {
           return categoryActiveNavbar;
         }
       } else {
-        if (
-          window.location.href.indexOf(routes[i].layout + routes[i].path) !== -1
-        ) {
+        if (pathname.indexOf(routes[i].layout + routes[i].path) !== -1) {
           return routes[i].secondary;
         }
       }
@@ -87,9 +86,7 @@ export default function Dashboard(props) {
           return categoryActiveNavbar;
         }
       } else {
-        if (
-          window.location.href.indexOf(routes[i].layout + routes[i].path) !== -1
-        ) {
+        if (pathname.indexOf(routes[i].layout + routes[i].path) !== -1) {
           return routes[i].messageNavbar;
         }
       }

@@ -6,7 +6,6 @@ import {
   Flex,
   FormControl,
   FormLabel,
-  Heading,
   Input,
   Modal,
   ModalBody,
@@ -137,10 +136,6 @@ export default function Users() {
   const { user } = useAuth();
   const toast = useToast();
   const textColor = useColorModeValue("navy.700", "white");
-  const secondaryTextColor = useColorModeValue(
-    "secondaryGray.600",
-    "secondaryGray.400"
-  );
   const tableHeaderColor = useColorModeValue("gray.500", "gray.300");
   const currentUserId = user?.id;
 
@@ -272,21 +267,7 @@ export default function Users() {
 
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
-      <Flex
-        direction={{ base: "column", md: "row" }}
-        align={{ base: "flex-start", md: "center" }}
-        justify="space-between"
-        mb="20px"
-        gap="12px"
-      >
-        <Box>
-          <Heading size="lg" color={textColor} mb="4px">
-            Usuarios
-          </Heading>
-          <Text color={secondaryTextColor}>
-            Gestiona la lista de usuarios del sistema.
-          </Text>
-        </Box>
+      <Flex justify="flex-end" mb="20px">
         <Button variant="brand" onClick={openCreate}>
           Nuevo usuario
         </Button>
