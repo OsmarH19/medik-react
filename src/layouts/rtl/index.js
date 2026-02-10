@@ -20,8 +20,18 @@ export default function Dashboard(props) {
   const getRoute = () => {
     return window.location.pathname !== '/rtl/full-screen-maps';
   };
+  const formatRouteName = (pathname) => {
+    const segments = pathname.split('/').filter(Boolean);
+    const lastSegment = segments[segments.length - 1];
+    if (!lastSegment) {
+      return '';
+    }
+    return lastSegment.replace(/-/g, ' ').toUpperCase();
+  };
+
   const getActiveRoute = (routes) => {
-    let activeRoute = 'Default Brand Text';
+    const pathname = window.location.pathname;
+    let activeRoute = '';
     for (let i = 0; i < routes.length; i++) {
       if (routes[i].collapse) {
         let collapseActiveRoute = getActiveRoute(routes[i].items);
@@ -34,14 +44,12 @@ export default function Dashboard(props) {
           return categoryActiveRoute;
         }
       } else {
-        if (
-          window.location.href.indexOf(routes[i].layout + routes[i].path) !== -1
-        ) {
-          return routes[i].name;
+        if (pathname.indexOf(routes[i].layout + routes[i].path) !== -1) {
+          return routes[i].title || routes[i].name;
         }
       }
     }
-    return activeRoute;
+    return activeRoute || formatRouteName(pathname);
   };
   const getActiveNavbar = (routes) => {
     let activeNavbar = false;
@@ -150,14 +158,14 @@ export default function Dashboard(props) {
               minH="100vh"
               pt="50px"
             >
-              <Routes>
-                {getRoutes(routes)}
-                <Route
-                  path="/"
-                  element={<Navigate to="/rtl/default" replace />}
-                />
-              </Routes>
-            </Box>
+                <Routes>
+                  {getRoutes(routes)}
+                  <Route
+                    path="/"
+                    element={<Navigate to="/rtl/atencion-al-cliente" replace />}
+                  />
+                </Routes>
+              </Box>
           ) : null}
           <Box>
             <Footer />

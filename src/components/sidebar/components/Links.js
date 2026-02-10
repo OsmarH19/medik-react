@@ -17,6 +17,7 @@ export function SidebarLinks(props) {
   let brandColor = useColorModeValue("brand.500", "brand.400");
 
   const { routes } = props;
+  const activeLayout = location.pathname.startsWith("/rtl") ? "/rtl" : "/admin";
 
   // verifies if routeName is the one active (in browser input)
   const activeRoute = (routeName) => {
@@ -46,11 +47,7 @@ export function SidebarLinks(props) {
             {createLinks(route.items)}
           </>
         );
-      } else if (
-        route.layout === "/admin" ||
-        route.layout === "/auth" ||
-        route.layout === "/rtl"
-      ) {
+      } else if (route.layout === activeLayout) {
         return (
           <NavLink key={index} to={route.layout + route.path}>
             {route.icon ? (
